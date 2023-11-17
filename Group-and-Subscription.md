@@ -27,3 +27,12 @@ using var server = await new OpcDaFactory()
 server.AddItems("Group 1", "Simulation Examples.Functions.Ramp2", "Simulation Examples.Functions.Ramp3");
 ```
 > OBS: Only distinct items will be include.
+
+## Remove Group
+```csharp
+server.RemoveGroup("Group 1");
+```
+Remove items from group
+```csharp
+server.RemoveItems("Group 1", "Simulation Examples.Functions.Ramp2", "Simulation Examples.Functions.Ramp3");
+```

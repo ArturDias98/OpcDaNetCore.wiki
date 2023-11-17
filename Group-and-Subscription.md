@@ -18,7 +18,7 @@ using var server = await new OpcDaFactory()
     .BuildAsync();
 ```
 ### After create instance
-In this case, if a group already exists (group with the same name), the items will be include in the current subscription
+In this case, if the group already exists (group with the same name), the items will be include in the current subscription
 ```csharp
 using var server = await new OpcDaFactory()
     .WithIp("localhost")

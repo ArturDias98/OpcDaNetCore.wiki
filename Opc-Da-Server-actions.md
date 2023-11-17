@@ -1,5 +1,5 @@
-# Opc Da Servers
-## <h3 id="browse-server">Browse</h3>
+<h3 id="browse-server">Browse</h3>
+
 You can find available servers using the ip address from the target machine.
 ```csharp
 var servers = await BrowseOpcDaServers.BrowseServersAsync("localhost");

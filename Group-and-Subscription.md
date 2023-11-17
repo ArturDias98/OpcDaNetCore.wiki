@@ -15,7 +15,16 @@ using var server = await new OpcDaFactory()
     .WithIp("localhost")
     .WithServerName("Kepware.KEPServerEX.V5")
     .WithGroup(group1, group2)
+    .WithDataChangedCallback(PrintValues)
     .BuildAsync();
+
+static void PrintValues(IEnumerable<ItemDataValue> items)
+{
+    foreach (var item in items)
+    {
+        Console.WriteLine($"{item.ItemName}: {item.Value}");
+    }
+}
 ```
 ### After create instance
 In this case, if the group already exists (group with the same name), the items will be include in the current subscription
@@ -23,8 +32,17 @@ In this case, if the group already exists (group with the same name), the items 
 using var server = await new OpcDaFactory()
     .WithIp("localhost")
     .WithServerName("Kepware.KEPServerEX.V5")
+    .WithDataChangedCallback(PrintValues)
     .BuildAsync();
 server.AddItems("Group 1", "Simulation Examples.Functions.Ramp2", "Simulation Examples.Functions.Ramp3");
+
+static void PrintValues(IEnumerable<ItemDataValue> items)
+{
+    foreach (var item in items)
+    {
+        Console.WriteLine($"{item.ItemName}: {item.Value}");
+    }
+}
 ```
 > OBS: Only distinct items will be include.
 
